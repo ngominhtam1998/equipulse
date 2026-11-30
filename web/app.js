@@ -305,7 +305,7 @@ function renderCorpInspectorChart(actions) {
 
   document.getElementById('inspectorChart').innerHTML = `
     <svg viewBox="0 0 ${chartW} ${chartH}" style="width:100%; height:auto; display:block;" role="img" aria-label="Naive ERC-20 Vault Error vs EquiPulse">
-      <text x="148" y="13" fill="#94a3b8" font-size="10.5" font-family="Inter" font-weight="600">VALUATION ERROR ON $100,000 POSITION (RED = NAIVE ERC-20 VAULT · GREEN = EQUIPULSE)</text>
+      <text x="0" y="13" fill="#94a3b8" font-size="10" font-family="Inter" font-weight="600">$100K VAULT VALUATION ERROR · RED: NAIVE ERC-20 · GREEN: EQUIPULSE (0%)</text>
       ${bars}
     </svg>
   `;
@@ -319,7 +319,7 @@ function renderCorpInspectorChart(actions) {
   document.getElementById('inspectorDetails').innerHTML = `
     <div class="invariant-row" style="margin-bottom:8px;">
       <span class="invariant-label">Base Mainnet B20 Contract</span>
-      <a class="mono" style="font-size:12px;" href="${BASE_MAINNET_SCAN}/address/${esc(sel.contract_address)}" target="_blank" rel="noopener">${esc(sel.contract_address)}</a>
+      <a class="mono" style="font-size:12px;" href="${BASE_MAINNET_SCAN}/address/${esc(sel.contract_address)}" target="_blank" rel="noopener" title="${esc(sel.contract_address)}">${esc(shortAddr(sel.contract_address))} ↗</a>
     </div>
     <div class="invariant-row" style="margin-bottom:8px;">
       <span class="invariant-label">Naive ERC-20 Mispricing on $100,000</span>
@@ -603,6 +603,14 @@ function renderProofExplorer() {
     )
     .join('');
 
+  const STAGE_LABELS = {
+    '1_DEPLOY': '1 · DEPLOY',
+    '2_COMPLIANCE': '2 · POLICY',
+    '3_ORACLE_SYNC': '3 · NAV SYNC',
+    '4_MINT_AND_DEPOSIT': '4 · DEPOSIT',
+    '5_AGENT_REBALANCE': '5 · REBALANCE',
+    '6_CORPORATE_ACTION_AND_SAFETY': '6 · CORP & GUARD'
+  };
   const txs = proof.transactions || [];
   document.getElementById('proofTxBody').innerHTML = txs
     .map((tx, i) => {
@@ -613,15 +621,16 @@ function renderProofExplorer() {
           : tx.stage.startsWith('2_')
             ? 'tag-blue'
             : 'tag-muted';
+      const stageLabel = STAGE_LABELS[tx.stage] || tx.stage;
       return `
         <tr>
           <td class="mono" style="color:var(--text-muted);">${i + 1}</td>
-          <td><span class="tag ${stageClass}">${esc(tx.stage)}</span></td>
+          <td><span class="tag ${stageClass}">${esc(stageLabel)}</span></td>
           <td>${esc(tx.label)}</td>
           <td class="num">${esc(tx.block_number)}</td>
           <td class="num">${fmtNum(tx.gas_used, 0)}</td>
-          <td class="mono" style="font-size:12px;">
-            <a href="${esc(tx.basescan_tx)}" target="_blank" rel="noopener">${esc(tx.tx_hash.slice(0, 14))}…${esc(tx.tx_hash.slice(-6))} ↗</a>
+          <td class="mono" style="font-size:12px; white-space:nowrap;">
+            <a href="${esc(tx.basescan_tx)}" target="_blank" rel="noopener">${esc(tx.tx_hash.slice(0, 10))}…${esc(tx.tx_hash.slice(-4))} ↗</a>
           </td>
         </tr>
       `;
