@@ -1,0 +1,16 @@
+{
+  "name": "equipulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EquiPulse — Multiplier-Aware Autonomous Research-to-Portfolio Rebalancing Vault for Base B20 Tokenized Stocks",
+  "scripts": {
+    "fetch:live": "node agent/fetch_live_base_stocks.mjs",
+    "test:agent": "node --test agent/agent.test.mjs",
+    "agent:plan": "node agent/research_agent.mjs --dry-run"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.17.0"
+  }
+}

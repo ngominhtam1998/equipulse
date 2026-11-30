@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0.0",
+  "deployed_at": "2026-11-30T13:09:13.852Z",
+  "network": {
+    "name": "Base Sepolia",
+    "chain_id": 84532,
+    "rpc_url": "https://sepolia.base.org",
+    "explorer": "https://sepolia.basescan.org"
+  },
+  "deployer_and_agent": "0x338eE75b063883A23BFC1b8928a0b282df9C864C",
+  "gas_accounting": {
+    "starting_eth": "0.000887551215909111",
+    "remaining_eth": "0.000821954509294591",
+    "total_spent_eth": "0.00006559670661452",
+    "total_transactions": 35
+  },
+  "contracts": {
+    "EquiPulsePolicyRegistry": {
+      "address": "0xaE5Eb923E8d348f30703E0F778C828D08E571A3c",
+      "basescan": "https://sepolia.basescan.org/address/0xaE5Eb923E8d348f30703E0F778C828D08E571A3c"
+    },
+    "EquiPulseNavOracle": {
+      "address": "0x8A958fb20B129779114DCF18229c353f835bf011",
+      "basescan": "https://sepolia.basescan.org/address/0x8A958fb20B129779114DCF18229c353f835bf011"
+    },
+    "EquiPulseAgentVault": {
+      "address": "0x742cf35C26f470f3e8ECd0e8F2aBCea3141ce006",
+      "basescan": "https://sepolia.basescan.org/address/0x742cf35C26f470f3e8ECd0e8F2aBCea3141ce006"
+    },
+    "B20TestEquities": {
+      "ANTc": {
+        "address": "0xcdE861a78D57f705AE3a7b1396A2de3F034366D6",
+        "mainnet_reference": "0xb20000000000000000000016e38FD364d271Ba28",
+        "basescan": "https://sepolia.basescan.org/address/0xcdE861a78D57f705AE3a7b1396A2de3F034366D6"
+      },
+      "AMDc": {
+        "address": "0xD64149bA428eC6a62834f3A9CBA1BCD1f8ADD8dc",
+        "mainnet_reference": "0xB2000000000000000000000d8Ce462E99ee7A47B",
+        "basescan": "https://sepolia.basescan.org/address/0xD64149bA428eC6a62834f3A9CBA1BCD1f8ADD8dc"
+      },
+      "SANc": {
+        "address": "0x40aD5ceF8EF09C7a1De5dE4FC072E933a2DD4B4f",
+        "mainnet_reference": "0xB20000000000000000000017BB66E9301E913A99",
+        "basescan": "https://sepolia.basescan.org/address/0x40aD5ceF8EF09C7a1De5dE4FC072E933a2DD4B4f"
+      },
+      "SKHYc": {
+        "address": "0x10Ee8C2a961590E79051D08F7650d6b50768DB6c",
+        "mainnet_reference": "0xb200000000000000000000187f7071D6E321a7d2",
+        "basescan": "https://sepolia.basescan.org/address/0x10Ee8C2a961590E79051D08F7650d6b50768DB6c"
+      }
+    }
+  },
+  "verified_invariants": {
+    "us_jurisdiction_blocked_onchain": true,
+    "eip712_digest_matched_solidity": true,
+    "initial_nav_usd": "40000.00",
+    "initial_share_price_usd": "1.000000",
+    "initial_weights_bps": [
+      2500,
+      2500,
+      2500,
+      2499
+    ],
+    "post_rebalance_nav_usd": "40000.00",
+    "post_rebalance_share_price_usd": "1.000000",
+    "post_rebalance_weights_bps": [
+      3043,
+      1900,
+      2665,
+      2389
+    ],
+    "rebalance_turnover_bps": 709,
+    "rebalance_thesis_hash": "0xb6302ef759a24fce884b67c138898ec447cf7b6dbca229b17e345d33d3a1736c",
+    "sanc_dividend_multiplier_synced": 1.0105710788687274,
+    "share_price_before_sanc_dividend": "1.000000",
+    "share_price_after_sanc_dividend": "1.002818",
+    "nav_after_sanc_dividend_usd": "40112.73",
+    "split_2_for_1_nav_before_usd": "40112.73",
+    "split_2_for_1_nav_after_usd": "40112.73",
+    "split_2_for_1_share_price_before": "1.002818",
+    "split_2_for_1_share_price_after": "1.002818",
+    "split_2_for_1_distortion_bps": 0,
+    "circuit_breaker_8x_jump_tripped": true,
+    "final_vault_healthy": true,
+    "final_vault_nav_usd": "40112.73",
+    "final_share_price_usd": "1.002818",
+    "final_weights_bps": [
+      3035,
+      1894,
+      2686,
+      2383
+    ],
+    "final_agent_nonce": 1
+  },
+  "transactions": [
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy EquiPulsePolicyRegistry (Base B20 Non-US Compliance Mirror)",
+      "contract": "EquiPulsePolicyRegistry",
+      "address": "0xaE5Eb923E8d348f30703E0F778C828D08E571A3c",
+      "tx_hash": "0x1e104f16cf70f8850a5a611fcbd22f22c26180174e2a767d6423186033f3f6da",
+      "block_number": 65609661,
+      "gas_used": "581160",
+      "basescan_address": "https://sepolia.basescan.org/address/0xaE5Eb923E8d348f30703E0F778C828D08E571A3c",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x1e104f16cf70f8850a5a611fcbd22f22c26180174e2a767d6423186033f3f6da"
+    },
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy EquiPulseNavOracle (Chainlink NAV Mirror + Staleness/Deviation Guard)",
+      "contract": "EquiPulseNavOracle",
+      "address": "0x8A958fb20B129779114DCF18229c353f835bf011",
+      "tx_hash": "0xa41228288a1e6ed61ac5d3080c1c130c80ba47a178d5d9248212ddfa185d9eeb",
+      "block_number": 65609677,
+      "gas_used": "674069",
+      "basescan_address": "https://sepolia.basescan.org/address/0x8A958fb20B129779114DCF18229c353f835bf011",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xa41228288a1e6ed61ac5d3080c1c130c80ba47a178d5d9248212ddfa185d9eeb"
+    },
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy B20TestEquity ANTc (Mainnet ref 0xb2000000...)",
+      "contract": "B20TestEquity",
+      "address": "0xcdE861a78D57f705AE3a7b1396A2de3F034366D6",
+      "tx_hash": "0x252dfe768c07186dfb64ab14a5ca5379fa568ce4b5f540467a6d7d704a4a1ba8",
+      "block_number": 65609697,
+      "gas_used": "881767",
+      "basescan_address": "https://sepolia.basescan.org/address/0xcdE861a78D57f705AE3a7b1396A2de3F034366D6",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x252dfe768c07186dfb64ab14a5ca5379fa568ce4b5f540467a6d7d704a4a1ba8"
+    },
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy B20TestEquity AMDc (Mainnet ref 0xB2000000...)",
+      "contract": "B20TestEquity",
+      "address": "0xD64149bA428eC6a62834f3A9CBA1BCD1f8ADD8dc",
+      "tx_hash": "0x901703b5168c52130a1065a39447d2f1aee3c70b2b111c4602567135d49fc2d7",
+      "block_number": 65609712,
+      "gas_used": "926564",
+      "basescan_address": "https://sepolia.basescan.org/address/0xD64149bA428eC6a62834f3A9CBA1BCD1f8ADD8dc",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x901703b5168c52130a1065a39447d2f1aee3c70b2b111c4602567135d49fc2d7"
+    },
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy B20TestEquity SANc (Mainnet ref 0xB2000000...)",
+      "contract": "B20TestEquity",
+      "address": "0x40aD5ceF8EF09C7a1De5dE4FC072E933a2DD4B4f",
+      "tx_hash": "0x489aeb6fcbc2ced0b4b27ae3bea54819c06f295525ab09eff2d9308f6221498e",
+      "block_number": 65609723,
+      "gas_used": "904105",
+      "basescan_address": "https://sepolia.basescan.org/address/0x40aD5ceF8EF09C7a1De5dE4FC072E933a2DD4B4f",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x489aeb6fcbc2ced0b4b27ae3bea54819c06f295525ab09eff2d9308f6221498e"
+    },
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy B20TestEquity SKHYc (Mainnet ref 0xb2000000...)",
+      "contract": "B20TestEquity",
+      "address": "0x10Ee8C2a961590E79051D08F7650d6b50768DB6c",
+      "tx_hash": "0xa74708623c81ddb2192882db795456db4a746627d0e6c54c73904dedda67b646",
+      "block_number": 65609740,
+      "gas_used": "881767",
+      "basescan_address": "https://sepolia.basescan.org/address/0x10Ee8C2a961590E79051D08F7650d6b50768DB6c",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xa74708623c81ddb2192882db795456db4a746627d0e6c54c73904dedda67b646"
+    },
+    {
+      "stage": "1_DEPLOY",
+      "label": "Deploy EquiPulseAgentVault (Multiplier-Aware Autonomous Rebalancing Vault)",
+      "contract": "EquiPulseAgentVault",
+      "address": "0x742cf35C26f470f3e8ECd0e8F2aBCea3141ce006",
+      "tx_hash": "0xeb2f59d58125319734b12214328e4e9964407fe9ae3aaa57162e7c913358253a",
+      "block_number": 65609757,
+      "gas_used": "3182337",
+      "basescan_address": "https://sepolia.basescan.org/address/0x742cf35C26f470f3e8ECd0e8F2aBCea3141ce006",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xeb2f59d58125319734b12214328e4e9964407fe9ae3aaa57162e7c913358253a"
+    },
+    {
+      "stage": "2_COMPLIANCE",
+      "label": "Register EquiPulseAgentVault as PolicyRegistry system contract",
+      "tx_hash": "0x32a0704e41fff10202618f34f22ab124211d676e2cd50715b432f91ad1aa6784",
+      "block_number": 65609770,
+      "gas_used": "47885",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x32a0704e41fff10202618f34f22ab124211d676e2cd50715b432f91ad1aa6784"
+    },
+    {
+      "stage": "2_COMPLIANCE",
+      "label": "Attest Non-US eligible participant (SG) on EquiPulsePolicyRegistry",
+      "tx_hash": "0x1b9efb8860c5bf8a465c089f1d92a9472f76798d0688c00a53bbf27d132c40bb",
+      "block_number": 65609782,
+      "gas_used": "73983",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x1b9efb8860c5bf8a465c089f1d92a9472f76798d0688c00a53bbf27d132c40bb"
+    },
+    {
+      "stage": "3_ORACLE_SYNC",
+      "label": "Sync ANTc NAV ($96.855, source=chainlink_base_mainnet)",
+      "tx_hash": "0x132dcca6be0dde4836f8de5bebea3118f0678d7b750f14acd9f1ec2364817a91",
+      "block_number": 65609799,
+      "gas_used": "117420",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x132dcca6be0dde4836f8de5bebea3118f0678d7b750f14acd9f1ec2364817a91"
+    },
+    {
+      "stage": "3_ORACLE_SYNC",
+      "label": "Sync AMDc NAV ($138.400, source=reference_benchmark)",
+      "tx_hash": "0x5cc5ba7c682d5edd37b67ee52eb65c3ddd041c304a2dea234c0144db94f3ccc4",
+      "block_number": 65609807,
+      "gas_used": "116902",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x5cc5ba7c682d5edd37b67ee52eb65c3ddd041c304a2dea234c0144db94f3ccc4"
+    },
+    {
+      "stage": "3_ORACLE_SYNC",
+      "label": "Sync SANc NAV ($5.420, source=reference_benchmark)",
+      "tx_hash": "0x7d1ecd512848865ce43a5aaa31b4dd7f428b423bf58f70932c65c26ec761d114",
+      "block_number": 65609820,
+      "gas_used": "116902",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x7d1ecd512848865ce43a5aaa31b4dd7f428b423bf58f70932c65c26ec761d114"
+    },
+    {
+      "stage": "3_ORACLE_SYNC",
+      "label": "Sync SKHYc NAV ($146.200, source=reference_benchmark)",
+      "tx_hash": "0x4eac0bcae247a5c6004efc7bc85acefa5d9776981f2bd9cc25cfa643a1c71852",
+      "block_number": 65609832,
+      "gas_used": "116902",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x4eac0bcae247a5c6004efc7bc85acefa5d9776981f2bd9cc25cfa643a1c71852"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Mint 100,000 ANTc test B20 tokens (Non-US gated)",
+      "tx_hash": "0x1debac6e183941bfb66282b1300406f35d1b3396d1d14961665e4b9269e8ce23",
+      "block_number": 65609842,
+      "gas_used": "84874",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x1debac6e183941bfb66282b1300406f35d1b3396d1d14961665e4b9269e8ce23"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Approve EquiPulseAgentVault for ANTc settlement & deposit",
+      "tx_hash": "0x2709a0ac9dc05ae15cbd4ab60d1e065465d724277c0ac04bdc75a3153792528b",
+      "block_number": 65609853,
+      "gas_used": "46244",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x2709a0ac9dc05ae15cbd4ab60d1e065465d724277c0ac04bdc75a3153792528b"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Mint 100,000 AMDc test B20 tokens (Non-US gated)",
+      "tx_hash": "0x23f23c4a16c3e1aa9fe9c653f173a9d0273d30bce55e9dedee0c81ef555a015f",
+      "block_number": 65609865,
+      "gas_used": "84874",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x23f23c4a16c3e1aa9fe9c653f173a9d0273d30bce55e9dedee0c81ef555a015f"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Approve EquiPulseAgentVault for AMDc settlement & deposit",
+      "tx_hash": "0x703b7cb18754f85ec8d9b791618fd6ff027a1b76323a612a3ab99b782a31bfce",
+      "block_number": 65609878,
+      "gas_used": "46244",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x703b7cb18754f85ec8d9b791618fd6ff027a1b76323a612a3ab99b782a31bfce"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Mint 100,000 SANc test B20 tokens (Non-US gated)",
+      "tx_hash": "0x08af1649c56e0d9fb34a3a4c28f8b2b9b645d78ab92913b01c08dff61abf46b3",
+      "block_number": 65609888,
+      "gas_used": "84874",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x08af1649c56e0d9fb34a3a4c28f8b2b9b645d78ab92913b01c08dff61abf46b3"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Approve EquiPulseAgentVault for SANc settlement & deposit",
+      "tx_hash": "0x13ec51d854ab451e185c3e048e61805e69fe7f177c6e6f45f6703bb51044c753",
+      "block_number": 65609901,
+      "gas_used": "46244",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x13ec51d854ab451e185c3e048e61805e69fe7f177c6e6f45f6703bb51044c753"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Mint 100,000 SKHYc test B20 tokens (Non-US gated)",
+      "tx_hash": "0xe320ff8596f29688c667b95593f0a97145677b41a896de3e9a813fce045f49af",
+      "block_number": 65609913,
+      "gas_used": "84874",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xe320ff8596f29688c667b95593f0a97145677b41a896de3e9a813fce045f49af"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Approve EquiPulseAgentVault for SKHYc settlement & deposit",
+      "tx_hash": "0x74189311c681c6f7bef98afc5d7e0f9c5a0898cbc0367b7436100248c01d6211",
+      "block_number": 65609931,
+      "gas_used": "46244",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x74189311c681c6f7bef98afc5d7e0f9c5a0898cbc0367b7436100248c01d6211"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Deposit ~$10,000 normalized ANTc into EquiPulseAgentVault",
+      "tx_hash": "0x623232b59484b73fbc6147d5799ee0ac50e8d01c62fae6cdf019793fd42fbe09",
+      "block_number": 65609945,
+      "gas_used": "247712",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x623232b59484b73fbc6147d5799ee0ac50e8d01c62fae6cdf019793fd42fbe09"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Deposit ~$10,000 normalized AMDc into EquiPulseAgentVault",
+      "tx_hash": "0xb5e2720d64048cb1f04830d4b6c192661b57e0ea8e9cf5f294950e8007616da3",
+      "block_number": 65609957,
+      "gas_used": "213638",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xb5e2720d64048cb1f04830d4b6c192661b57e0ea8e9cf5f294950e8007616da3"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Deposit ~$10,000 normalized SANc into EquiPulseAgentVault",
+      "tx_hash": "0x44cd6101a182613b567edaa7a18bb0bb283c45cdf844d9862d0c998bd8c3f2f5",
+      "block_number": 65609977,
+      "gas_used": "213638",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x44cd6101a182613b567edaa7a18bb0bb283c45cdf844d9862d0c998bd8c3f2f5"
+    },
+    {
+      "stage": "4_MINT_AND_DEPOSIT",
+      "label": "Deposit ~$10,000 normalized SKHYc into EquiPulseAgentVault",
+      "tx_hash": "0x9fb70de96790af079d90f94a470bcc27bae8444274c454f4594df3619e4db3c9",
+      "block_number": 65609987,
+      "gas_used": "213638",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x9fb70de96790af079d90f94a470bcc27bae8444274c454f4594df3619e4db3c9"
+    },
+    {
+      "stage": "5_AGENT_REBALANCE",
+      "label": "Execute EIP-712 signed Autonomous Risk-Parity Rebalance (turnover 709 bps)",
+      "tx_hash": "0xc55ceb13165a17734d6a528e4561dabde7e4614d978785ad0096bf112ee5e39c",
+      "block_number": 65611253,
+      "gas_used": "349410",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xc55ceb13165a17734d6a528e4561dabde7e4614d978785ad0096bf112ee5e39c",
+      "thesis_hash": "0xb6302ef759a24fce884b67c138898ec447cf7b6dbca229b17e345d33d3a1736c",
+      "eip712_digest": "0x13cf70c0d645383c09bf1ff8d49b4f49e0bb06a4ce13918ba23c44a8b4cd9826",
+      "target_weights_bps": [
+        3044,
+        1900,
+        2666,
+        2390
+      ],
+      "turnover_bps": 709
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Apply live Base Mainnet SANc dividend multiplier (1.010571x)",
+      "tx_hash": "0xe6576fbaf39c61911ff33a697a0fd4926b3296b97031baaec5955e13fb15d960",
+      "block_number": 65611277,
+      "gas_used": "32673",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xe6576fbaf39c61911ff33a697a0fd4926b3296b97031baaec5955e13fb15d960",
+      "symbol": "SANc",
+      "new_multiplier": 1.0105710788687274
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Sync SANc corporate-action multiplier on EquiPulseAgentVault (zero dilution)",
+      "tx_hash": "0xc561b1425dc0340aa3bfe1104d0e28d1be4ce61bb4b24ae7b0cb90348a2fe4d8",
+      "block_number": 65611296,
+      "gas_used": "123561",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xc561b1425dc0340aa3bfe1104d0e28d1be4ce61bb4b24ae7b0cb90348a2fe4d8"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Apply 2-for-1 stock split multiplier (2.0x) on ANTc",
+      "tx_hash": "0xc261afc7559e340c0d6b1f32be0014f3347bdfdd7623cee96202a2b7a970c79b",
+      "block_number": 65611329,
+      "gas_used": "32151",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xc261afc7559e340c0d6b1f32be0014f3347bdfdd7623cee96202a2b7a970c79b"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Update ANTc oracle NAV by 0.5x with corporateActionOverride (2:1 split)",
+      "tx_hash": "0xa9d09015659b88af646eadea2bbae02bbba4db1d6e38968f6108d696d21c9dee",
+      "block_number": 65611341,
+      "gas_used": "46264",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xa9d09015659b88af646eadea2bbae02bbba4db1d6e38968f6108d696d21c9dee"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Sync 2:1 ANTc split on EquiPulseAgentVault -> prove 0.000000% share-price distortion",
+      "tx_hash": "0x61d6a6e8e60c237eb72f474127f842756c09c10ec5b07a5bcf362739efd128c9",
+      "block_number": 65611356,
+      "gas_used": "123561",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x61d6a6e8e60c237eb72f474127f842756c09c10ec5b07a5bcf362739efd128c9"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Simulate extreme 8:1 multiplier jump on SKHYc (mirroring Base Mainnet SNDKc 8.0x)",
+      "tx_hash": "0x79fd0deb0021a247da76d5a81e5402b69629d1c1fb623015bab4f67999a7cb6f",
+      "block_number": 65611370,
+      "gas_used": "32187",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0x79fd0deb0021a247da76d5a81e5402b69629d1c1fb623015bab4f67999a7cb6f"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Trigger EquiPulseAgentVault CircuitBreakerTripped(MULTIPLIER_JUMP, 80000 > 25000 bps)",
+      "tx_hash": "0xf7b1bea991ac6b90fd68902c8724142cf29e6b8984d55dde827a4c1763510ce6",
+      "block_number": 65611386,
+      "gas_used": "58354",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xf7b1bea991ac6b90fd68902c8724142cf29e6b8984d55dde827a4c1763510ce6"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Restore SKHYc to 1.0x after circuit-breaker verification",
+      "tx_hash": "0xc5c446437590f98c4a68e20a70a8447b56cfd08a7d42a18190d80bfb1bfd83e9",
+      "block_number": 65611399,
+      "gas_used": "32163",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xc5c446437590f98c4a68e20a70a8447b56cfd08a7d42a18190d80bfb1bfd83e9"
+    },
+    {
+      "stage": "6_CORPORATE_ACTION_AND_SAFETY",
+      "label": "Governance resetCircuitBreaker() after verifying corporate action (vault healthy & live)",
+      "tx_hash": "0xfc698324c71d3937b0acf0a5b09f9380896996cb51832721340c71a734a3e20e",
+      "block_number": 65611408,
+      "gas_used": "67597",
+      "basescan_tx": "https://sepolia.basescan.org/tx/0xfc698324c71d3937b0acf0a5b09f9380896996cb51832721340c71a734a3e20e"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EquiPulse — Autonomous B20 Tokenized Stock Vault on Base</title>
+  <meta name="description" content="EquiPulse: Multiplier-Aware Autonomous Research-to-Portfolio Rebalancing Vault for Base B20 Tokenized Stocks. Live Base Mainnet Chainlink NAV telemetry + verified Base Sepolia on-chain vault." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Mandatory Non-US Compliance Banner -->
+  <div class="compliance-ribbon" role="banner">
+    <span class="compliance-pill">NON-US COMPLIANCE MODE</span>
+    <span>
+      <strong>Read-Only Base Mainnet B20 Telemetry + Base Sepolia (84532) Testnet Vault Only.</strong>
+      Real-money tokenized stock trading is NOT enabled and US persons are strictly excluded on-chain via <code>EquiPulsePolicyRegistry</code>.
+    </span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h4l3-7 4 14 3-7h4" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            EquiPulse
+            <span class="badge-track">Base Stocks Maxxing · Agentic Stock Finance</span>
+          </div>
+          <div class="brand-sub">Multiplier-Aware Autonomous Research-to-Portfolio Rebalancing Vault for Base B20 Equities</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-chip"><span class="dot"></span>Base Mainnet Read-Only (8453)</span>
+        <span class="status-chip"><span class="dot blue"></span>Base Sepolia Live Vault (84532)</span>
+        <a class="btn btn-sm" href="https://github.com/ngominhtam1998/equipulse" target="_blank" rel="noopener">GitHub Repo</a>
+        <button class="btn btn-primary btn-sm" id="btnRefreshLive">Refresh Live Base Data</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="hero-kicker">B20 Corporate-Action Safe Agentic Finance</div>
+          <h1>Autonomous Stock Vaults Built for Real Base B20 Mechanics</h1>
+          <p>
+            Coinbase's B20 tokenized stocks on Base carry live <strong>corporate-action multipliers</strong>
+            (<code>SNDKc 8.00x</code>, <code>PMc 1.56x</code>, <code>SANc 1.0106x</code>), on-chain
+            <strong>Chainlink NAV feeds</strong>, and <strong>PolicyRegistry</strong> jurisdictional hooks.
+            EquiPulse pairs live Base Mainnet telemetry with an EIP-712 signed autonomous risk-parity vault on Base Sepolia
+            enforcing zero-dilution split accounting, concentration/turnover caps, and staleness circuit breakers.
+          </p>
+          <div class="hero-tags">
+            <span class="tech-pill">effectiveBalance = raw * mult / 1e18</span>
+            <span class="tech-pill">EIP-712 ResearchAttestation</span>
+            <span class="tech-pill">Max Weight &le; 40%</span>
+            <span class="tech-pill">Max Turnover &le; 25%</span>
+            <span class="tech-pill">PolicyRegistry US-Block</span>
+          </div>
+        </div>
+
+        <div class="hero-card invariant-box">
+          <div>
+            <div class="hero-kicker">Verified On-Chain Invariants (Base Sepolia)</div>
+          </div>
+          <div class="invariant-row">
+            <span class="invariant-label">2-for-1 Split Share Price Distortion</span>
+            <span class="invariant-val" id="invSplitDistortion">0 bps (0.0000%)</span>
+          </div>
+          <div class="invariant-row">
+            <span class="invariant-label">SANc Dividend Multiplier Accrual</span>
+            <span class="invariant-val" id="invSancAccrual">+1.0571% Zero Dilution</span>
+          </div>
+          <div class="invariant-row">
+            <span class="invariant-label">8:1 Jump Circuit Breaker (SNDKc-Class)</span>
+            <span class="invariant-val" id="invCircuitBreaker">TRIPPED &amp; VERIFIED</span>
+          </div>
+          <div class="invariant-row">
+            <span class="invariant-label">Non-US PolicyRegistry Enforcement</span>
+            <span class="invariant-val" id="invUsBlock">US REVERTED ON-CHAIN</span>
+          </div>
+          <div class="invariant-row">
+            <span class="invariant-label">Test Suite Verification</span>
+            <span class="invariant-val">33 Foundry + 12 Agent PASS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-grid" aria-label="Live Telemetry KPIs">
+      <div class="kpi-card">
+        <div class="kpi-label">Base B20 Stocks Indexed</div>
+        <div class="kpi-value" id="kpiTotalTokens">—</div>
+        <div class="kpi-sub" id="kpiPagesSub">Coinbase public B20 catalog</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Live Chainlink NAV TVL</div>
+        <div class="kpi-value" id="kpiChainlinkTvl">—</div>
+        <div class="kpi-sub" id="kpiChainlinkFeeds">— on-chain Base feeds</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Corporate Actions Active</div>
+        <div class="kpi-value" id="kpiCorpActions">—</div>
+        <div class="kpi-sub">Live B20 multiplier &ne; 1.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sepolia Vault NAV</div>
+        <div class="kpi-value" id="kpiVaultNav">—</div>
+        <div class="kpi-sub" id="kpiVaultSharePrice">Share Price: —</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Confirmed Sepolia Proof TXs</div>
+        <div class="kpi-value" id="kpiProofTxs">—</div>
+        <div class="kpi-sub" id="kpiGasSpent">Testnet spend: —</div>
+      </div>
+    </section>
+
+    <!-- Tab Bar -->
+    <nav class="tabs" role="tablist" aria-label="EquiPulse Modules">
+      <button class="tab-btn active" data-tab="screener" role="tab" aria-selected="true">1. Live Base Mainnet B20 Screener</button>
+      <button class="tab-btn" data-tab="multipliers" role="tab" aria-selected="false">2. Corporate-Action Multiplier Inspector</button>
+      <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">3. Agentic Risk-Parity &amp; Split Simulator</button>
+      <button class="tab-btn" data-tab="proof" role="tab" aria-selected="false">4. Live Base Sepolia Proof Explorer</button>
+    </nav>
+
+    <!-- TAB 1: Live B20 Screener -->
+    <section class="tab-panel active" id="tab-screener">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Live Base Mainnet B20 Tokenized Stocks Catalog</h2>
+            <p class="panel-subtitle" id="screenerMeta">Loading Base Mainnet B20 telemetry and live Chainlink NAV feeds...</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="tag tag-blue" id="dataSourceTag">SNAPSHOT + LIVE RPC</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search ticker (ANTc, NVDAc, SANc, SNDKc), company, ISIN, or 0xb200..." />
+          <div class="filter-pills" id="filterPills">
+            <button class="pill-btn active" data-filter="all">All Stocks</button>
+            <button class="pill-btn" data-filter="chainlink">Live Chainlink NAV (14)</button>
+            <button class="pill-btn" data-filter="corp">Corporate Action (m &ne; 1)</button>
+            <button class="pill-btn" data-filter="vault">EquiPulse Vault Basket (4)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticker &amp; Issuer</th>
+                <th>ISIN</th>
+                <th>Base B20 Contract</th>
+                <th class="num">NAV Price (USD)</th>
+                <th>Oracle Source</th>
+                <th class="num">B20 Multiplier</th>
+                <th class="num">Raw Supply</th>
+                <th class="num">Normalized Supply</th>
+                <th class="num">Implied TVL</th>
+              </tr>
+            </thead>
+            <tbody id="screenerBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; color:var(--text-secondary); font-size:12px;">
+          <span id="screenerCount">Showing 0 tokens</span>
+          <button class="btn btn-sm" id="btnShowMore" style="display:none;">Load All Matching Rows</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Corporate-Action Multiplier Inspector -->
+    <section class="tab-panel" id="tab-multipliers">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Live Base Mainnet Corporate-Action Events (m &ne; 1.00)</h2>
+              <p class="panel-subtitle">Real multiplier divergences harvested from Base Mainnet — click any row to inspect exact vault math.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th class="num">Live Multiplier</th>
+                  <th class="num">Delta vs 1.0x</th>
+                  <th class="num">Naive Vault Error</th>
+                  <th>EquiPulse Classification</th>
+                </tr>
+              </thead>
+              <tbody id="corpTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="inspectorTitle">Naive ERC-20 Vault vs EquiPulse Multiplier-Normalized Vault</h2>
+              <p class="panel-subtitle">Simulated $100,000 institutional position across real Base Mainnet corporate-action multipliers</p>
+            </div>
+          </div>
+          <div id="inspectorChart"></div>
+          <div id="inspectorDetails" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Interactive Agentic Risk-Parity & Split-Stress Simulator -->
+    <section class="tab-panel" id="tab-simulator">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Autonomous Agent Guardrails &amp; Stress Scenarios</h2>
+              <p class="panel-subtitle">Test deterministic risk-parity allocation, corporate-action shocks, and on-chain circuit breakers live.</p>
+            </div>
+          </div>
+
+          <div class="sim-scenarios" id="simScenarios">
+            <button class="scenario-btn active" data-scenario="baseline">Live Base Mainnet Baseline</button>
+            <button class="scenario-btn" data-scenario="sanc_div">SANc Live Dividend (+1.057%)</button>
+            <button class="scenario-btn" data-scenario="split_2x">ANTc 2-for-1 Stock Split</button>
+            <button class="scenario-btn danger" data-scenario="split_8x">SNDKc-Class 8:1 Jump (Breaker)</button>
+            <button class="scenario-btn danger" data-scenario="stale_nav">Stale Chainlink NAV Attack</button>
+            <button class="scenario-btn danger" data-scenario="us_block">US Person Deposit (PolicyRegistry)</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Max Single-Asset Concentration Cap</span>
+              <strong class="mono" id="valMaxConc">40% (4000 bps)</strong>
+            </div>
+            <input type="range" id="sliderMaxConc" min="2500" max="5000" step="100" value="4000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Max Rebalance Turnover per Epoch</span>
+              <strong class="mono" id="valMaxTurn">25% (2500 bps)</strong>
+            </div>
+            <input type="range" id="sliderMaxTurn" min="300" max="3500" step="100" value="2500" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Oracle Max Staleness Window (Market Open)</span>
+              <strong class="mono" id="valMaxStale">60 min (3600s)</strong>
+            </div>
+            <input type="range" id="sliderMaxStale" min="900" max="7200" step="300" value="3600" />
+          </div>
+
+          <div id="simStatusBanner" class="status-banner ok"></div>
+          <div id="simAllocationChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">EIP-712 ResearchAttestation &amp; Valuation Proof</h2>
+              <p class="panel-subtitle">Exact deterministic payload verified by <code>EquiPulseAgentVault.executeAgentRebalance()</code></p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom:14px;">
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">EquiPulse Share Price</div>
+              <div class="kpi-value" style="font-size:18px; color:var(--emerald);" id="simEquiPrice">$1.0000</div>
+              <div class="kpi-sub" id="simEquiNote">0.00% split distortion</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">Naive ERC-20 Vault Price</div>
+              <div class="kpi-value" style="font-size:18px; color:var(--amber);" id="simNaivePrice">$1.0000</div>
+              <div class="kpi-sub" id="simNaiveNote">Unadjusted raw balance</div>
+            </div>
+          </div>
+
+          <pre class="code-block" id="simEip712Payload"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Live Base Sepolia Proof Explorer -->
+    <section class="tab-panel" id="tab-proof">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Live Base Sepolia (Chain ID 84532) On-Chain Proof Explorer</h2>
+            <p class="panel-subtitle">Every contract address and confirmed transaction hash verified on Base Sepolia — query live RPC directly below.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnQuerySepolia">Query Live Base Sepolia RPC</button>
+        </div>
+
+        <div class="live-rpc-box" id="liveRpcReadout">
+          <div>
+            <div class="kpi-label">Live Vault NAV</div>
+            <div class="mono" style="font-size:16px; font-weight:700;" id="rpcNav">—</div>
+          </div>
+          <div>
+            <div class="kpi-label">Live Share Price</div>
+            <div class="mono" style="font-size:16px; font-weight:700; color:var(--emerald);" id="rpcSharePrice">—</div>
+          </div>
+          <div>
+            <div class="kpi-label">Live Agent Nonce</div>
+            <div class="mono" style="font-size:16px; font-weight:700;" id="rpcNonce">—</div>
+          </div>
+          <div>
+            <div class="kpi-label">Circuit Breaker</div>
+            <div class="mono" style="font-size:16px; font-weight:700;" id="rpcBreaker">—</div>
+          </div>
+          <div>
+            <div class="kpi-label">RPC Verification</div>
+            <div class="mono" style="font-size:12px; color:#93c5fd;" id="rpcStatus">Ready</div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 10px; font-size:14px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.06em;">Deployed Base Sepolia Contracts (7 Core Contracts)</h3>
+        <div class="contract-grid" id="contractCards"></div>
+
+        <h3 style="margin:16px 0 10px; font-size:14px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.06em;">Confirmed Base Sepolia Proof Transactions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Stage</th>
+                <th>On-Chain Action</th>
+                <th class="num">Block</th>
+                <th class="num">Gas Used</th>
+                <th>Basescan Sepolia Proof</th>
+              </tr>
+            </thead>
+            <tbody id="proofTxBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compliance Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div style="max-width:740px;">
+        <strong style="color:var(--text-primary);">EquiPulse · Non-US Jurisdictional &amp; Testnet Compliance Notice</strong>
+        <p style="margin:6px 0 0;">
+          EquiPulse displays strictly read-only Base Mainnet (8453) tokenized equity telemetry sourced from Coinbase's public API
+          and Base Mainnet Chainlink NAV feeds, paired with an autonomous rebalancing vault deployed exclusively on Base Sepolia Testnet (84532).
+          No real-money tokenized stock trading or US-person onboarding is enabled. On-chain US exclusion is permanently enforced in
+          <code>EquiPulsePolicyRegistry</code> mirroring Base's <code>0x8453000000000000000000000000000000000002</code>.
+        </p>
+      </div>
+      <div style="text-align:right;">
+        <div class="mono" style="color:var(--text-primary);">Base Builder Quest: Stocks Maxxing Season</div>
+        <div style="margin-top:4px;">
+          <a href="https://github.com/ngominhtam1998/equipulse" target="_blank" rel="noopener">Source Code</a> ·
+          <a href="https://github.com/ngominhtam1998/equipulse/blob/main/DEPLOYMENTS.md" target="_blank" rel="noopener">DEPLOYMENTS.md</a> ·
+          <a href="https://sepolia.basescan.org/address/0x338eE75b063883A23BFC1b8928a0b282df9C864C" target="_blank" rel="noopener">Deployer Basescan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

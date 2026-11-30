@@ -1,0 +1,16 @@
+# Environment & private keys (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*private*
+*secret*
+
+# Build & tooling caches
+node_modules/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+*.log
+.DS_Store
+Thumbs.db
