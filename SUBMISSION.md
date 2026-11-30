@@ -4,6 +4,7 @@
 > **Track:** `Agentic Stock Finance`  
 > **Cutoffs:** Application Cutoff Dec 5 · Final Submission Dec 12  
 > **Live App (GitHub Pages):** https://ngominhtam1998.github.io/equipulse/  
+> **90s Broadcast Demo Video:** https://github.com/ngominhtam1998/equipulse/releases/download/v1.0.0/equipulse_demo_90s.mp4 ([Release `v1.0.0`](https://github.com/ngominhtam1998/equipulse/releases/tag/v1.0.0) · [Direct Mirror](https://qu.ax/61mn2))  
 > **GitHub Repo:** https://github.com/ngominhtam1998/equipulse  
 > **Live Base Sepolia Vault (`84532`):** https://sepolia.basescan.org/address/0x742cf35C26f470f3e8ECd0e8F2aBCea3141ce006
 
@@ -22,6 +23,11 @@
 
 ### Live Demo URL
 `https://ngominhtam1998.github.io/equipulse/`
+
+### 90-Second Broadcast Demo Video URL (`1920x1080 @ 30fps`, `91.23s`, `-14.0 LUFS`, `30.58 MiB`)
+- **Direct MP4 (GitHub Release `v1.0.0`):** `https://github.com/ngominhtam1998/equipulse/releases/download/v1.0.0/equipulse_demo_90s.mp4`
+- **GitHub Release Page:** `https://github.com/ngominhtam1998/equipulse/releases/tag/v1.0.0`
+- **Direct Playable Mirror (`qu.ax`):** `https://qu.ax/61mn2`
 
 ### GitHub Repository URL
 `https://github.com/ngominhtam1998/equipulse`
@@ -100,9 +106,14 @@ Code + Proofs: https://github.com/ngominhtam1998/equipulse
 
 ---
 
-## 3. 90-Second Demo Video Script (For Broadcast 1080p MP4 Render)
+## 3. 90-Second Demo Video (`equipulse_demo_90s.mp4` — Rendered & Verified)
 
-- **[0:00–0:15] Hook & The Real Base B20 Problem:**
+- **Rendered Broadcast File:** `demo_video/equipulse_demo_90s.mp4` (`1920x1080 @ 30fps`, `H.264 High / AAC 48kHz stereo`, `91.2333s`, `0.0000s` A/V sync delta, `-14.0 LUFS`, `-1.4 dBFS` true peak, `30.58 MiB`)
+- **GitHub Release `v1.0.0`:** https://github.com/ngominhtam1998/equipulse/releases/download/v1.0.0/equipulse_demo_90s.mp4
+- **Direct Playable Mirror:** https://qu.ax/61mn2
+- **Reproducible Generator:** `python demo_video/build_demo_video.py` (`$0.00` — Edge TTS `en-US-BrianMultilingualNeural`, headless Chrome CDP DPR-2 live captures, 2-pass linear FFmpeg `loudnorm`)
+
+- **[0:00–0:16] Beat 1 — Hook & The Real Base B20 Problem:**
   Open on EquiPulse's live Base Mainnet Screener showing **436 B20 stocks** and **$45.9M** across 14 live Chainlink NAV feeds (`ANTc $96.86`, `NVDAc $147.10`, `SPCXc $130.91`, `SNDKc $737.60`). Call out the real killer bug: 13 Base Mainnet B20 stocks already have active corporate-action multipliers (`SNDKc 8.00x`, `PMc 1.56x`, `SANc 1.0106x`).
 - **[0:15–0:35] Corporate-Action Multiplier Inspector:**
   Switch to Tab 2 (`Corporate-Action Multiplier Inspector`). Show the red vs green valuation error bars: a naive ERC-20 vault loses **-87.50%** on an 8:1 adjustment (`SNDKc`) and dilutes holders on `SANc`'s live `+1.057%` dividend reinvestment. EquiPulse's `effectiveBalance = raw * multiplier / 1e18` holds exact **`0.00%` distortion**.
